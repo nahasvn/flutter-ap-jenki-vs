@@ -11,43 +11,40 @@ pipeline {
             }
         }
 
+        stage('Check Python') {
+            steps {
+                bat 'python --version'
+                bat 'python -m pip --version'
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
-                sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    python -m pip install --upgrade pip
-                    pip install -r requirements.txt
-                '''
+                bat 'python -m pip install --upgrade pip'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    pytest -v test_app.py
-                '''
+                bat 'python -m pytest'
             }
         }
 
         stage('Build Verification') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    python -m py_compile app.py
-                '''
+                bat 'python -m compileall .'
             }
         }
     }
 
     post {
         success {
-            echo 'Flask application pipeline completed successfully!'
+            echo 'SUCCESS: Jenkins pipeline executed successfully!'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo 'FAILURE: Jenkins pipeline execution failed!'
         }
 
         always {
@@ -55,3 +52,4 @@ pipeline {
         }
     }
 }
+

@@ -12,7 +12,13 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'master',
-                    url: 'https://github.com/nahasvn/flask-app-jenki-home.git'
+                    url: 'https://github.com/nahasvn/flutter-ap-jenki-vs.git'
+            }
+        }
+
+        stage('Configure Git') {
+            steps {
+                bat 'git config --global --add safe.directory C:/src/flutter'
             }
         }
 

@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        PYTHON = 'C:\\Users\\test\\AppData\\Local\\Python\\bin\\python.exe'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -13,27 +17,27 @@ pipeline {
 
         stage('Check Python') {
             steps {
-                bat 'python --version'
-                bat 'python -m pip --version'
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -m pip --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install --upgrade pip'
-                bat 'python -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install --upgrade pip'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'python -m pytest'
+                bat '"%PYTHON%" -m pytest'
             }
         }
 
         stage('Build Verification') {
             steps {
-                bat 'python -m compileall .'
+                bat '"%PYTHON%" -m compileall .'
             }
         }
     }
@@ -44,7 +48,7 @@ pipeline {
         }
 
         failure {
-            echo 'FAILURE: Jenkins pipeline execution failed!'
+            echo 'FAILURE: Jenkins pipeline failed!'
         }
 
         always {
@@ -52,4 +56,3 @@ pipeline {
         }
     }
 }
-

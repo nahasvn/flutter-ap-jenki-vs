@@ -3,7 +3,8 @@ pipeline {
     agent any
 
     environment {
-        PYTHON = 'C:\\Users\\test\\AppData\\Local\\Python\\bin\\python.exe'
+        FLUTTER_HOME = 'C:\\src\\flutter'
+        PATH = "${FLUTTER_HOME}\\bin;${env.PATH}"
     }
 
     stages {
@@ -15,44 +16,45 @@ pipeline {
             }
         }
 
-        stage('Check Python') {
+        stage('Check Flutter') {
             steps {
-                bat '"%PYTHON%" --version'
-                bat '"%PYTHON%" -m pip --version'
+                bat 'flutter --version'
+                bat 'flutter doctor'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '"%PYTHON%" -m pip install --upgrade pip'
-                bat '"%PYTHON%" -m pip install -r requirements.txt'
+                bat 'flutter pub get'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat '"%PYTHON%" -m pytest'
+                bat 'flutter test'
             }
         }
 
-        stage('Build Verification') {
+        stage('Build APK') {
             steps {
-                bat '"%PYTHON%" -m compileall .'
+                bat 'flutter build apk --release'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: Jenkins pipeline executed successfully!'
+            echo 'SUCCESS: Flutter APK built successfully!'
+            archiveArtifacts artifacts: 'build/app/outputs/flutter-apk/*.apk',
+                             fingerprint: true
         }
 
         failure {
-            echo 'FAILURE: Jenkins pipeline failed!'
+            echo 'FAILURE: Flutter pipeline failed!'
         }
 
         always {
-            echo 'Jenkins pipeline execution finished.'
+            echo 'Flutter Jenkins pipeline execution finished.'
         }
     }
 }

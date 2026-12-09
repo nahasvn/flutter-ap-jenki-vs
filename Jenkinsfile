@@ -4,7 +4,9 @@ pipeline {
 
     environment {
         FLUTTER_HOME = 'C:\\src\\flutter'
-        PATH = "${FLUTTER_HOME}\\bin;${env.PATH}"
+        ANDROID_HOME = 'C:\\Users\\test\\AppData\\Local\\Android\\Sdk'
+        ANDROID_SDK_ROOT = 'C:\\Users\\test\\AppData\\Local\\Android\\Sdk'
+        PATH = "${FLUTTER_HOME}\\bin;${ANDROID_HOME}\\platform-tools;${env.PATH}"
     }
 
     stages {
@@ -51,6 +53,7 @@ pipeline {
     post {
         success {
             echo 'SUCCESS: Flutter APK built successfully!'
+
             archiveArtifacts artifacts: 'build/app/outputs/flutter-apk/*.apk',
                              fingerprint: true
         }
@@ -64,3 +67,4 @@ pipeline {
         }
     }
 }
+
